@@ -1,0 +1,42 @@
+# Render Blueprint — déploie le backend (API Node, gratuit, avec spin-down)
+# et le frontend (site statique, gratuit, toujours actif) en une seule fois.
+# Voir : https://render.com/docs/infrastructure-as-code
+#
+# Utilisation :
+#   1. Poussez ce dépôt sur GitHub/GitLab.
+#   2. Sur Render : New > Blueprint > sélectionnez le dépôt.
+#   3. Render détecte ce fichier et propose de créer les deux services.
+#   4. Une fois les deux services déployés, complétez les deux variables
+#      marquées "sync: false" ci-dessous (FRONTEND_ORIGINS et API_BASE_URL)
+#      avec l'URL publique *réelle* de l'autre service (ex.
+#      https://telecom-frontend-xxxx.onrender.com), puis redéployez.
+#      C'est une étape manuelle normale : les deux URLs ne sont connues
+#      qu'une fois les services créés.
+
+services:
+  - type: web
+    runtime: node
+    name: telecom-backend
+    plan: free
+    region: oregon
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: FRONTEND_ORIGINS
+        sync: false # à renseigner après coup : URL publique du service telecom-frontend
+
+  - type: web
+    runtime: static
+    name: telecom-frontend
+    rootDir: frontend
+    buildCommand: echo "no build needed"
+    staticPublishPath: ./
+    envVars:
+      - key: API_BASE_URL
+        sync: false # à renseigner après coup : URL publique du service telecom-backend

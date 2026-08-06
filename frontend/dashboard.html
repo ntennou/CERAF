@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tableau de bord — Infrastructure Télécom</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand-mini">
+    <span class="brand-mark small">FT</span>
+    <span>Recensement Télécom</span>
+  </div>
+  <nav class="topbar-nav">
+    <a href="dashboard.html" class="nav-link active">Tableau de bord</a>
+    <a href="formulaire.html" class="nav-link">Nouvelle fiche</a>
+    <a href="registre.html" class="nav-link">Registre</a>
+    <a href="fiches.html" class="nav-link">Fiches OLT-FDT / FAT</a>
+    <a href="utilisateurs.html" class="nav-link admin-only" hidden>Utilisateurs</a>
+    <a href="profil.html" class="nav-link">Mon profil</a>
+  </nav>
+  <div class="topbar-right">
+    <span class="agent-tag" id="agent-tag">Agent : —</span>
+    <a href="#" class="link-muted" id="logout-link">Déconnexion</a>
+  </div>
+</header>
+
+<main class="page page-wide">
+  <div class="page-head">
+    <h1>Tableau de bord</h1>
+    <p>Vue d'ensemble du réseau recensé.</p>
+  </div>
+
+  <div class="stat-cards" id="stat-cards">
+    <div class="stat-card">
+      <span class="stat-label">Éléments recensés</span>
+      <span class="stat-value" id="stat-total">—</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">En service</span>
+      <span class="stat-value accent" id="stat-service">—</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">À surveiller</span>
+      <span class="stat-value warn" id="stat-alertes">—</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Problèmes critiques</span>
+      <span class="stat-value danger" id="stat-critiques">—</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Agents inscrits</span>
+      <span class="stat-value" id="stat-agents">—</span>
+    </div>
+  </div>
+
+  <div class="dashboard-grid">
+    <div class="card">
+      <h2 class="card-title">Répartition par type d'élément</h2>
+      <div id="chart-type" class="bar-chart"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Répartition par zone</h2>
+      <div id="chart-zone" class="bar-chart"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">Détail par type d'élément</h2>
+    <table class="registre-table" id="type-detail-table">
+      <thead>
+        <tr>
+          <th>Type d'élément</th>
+          <th>Nombre recensé</th>
+          <th>Dont problèmes critiques</th>
+        </tr>
+      </thead>
+      <tbody id="type-detail-body">
+        <tr><td colspan="3" class="table-empty">Chargement…</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">Derniers éléments ajoutés</h2>
+    <table class="registre-table" id="recent-table">
+      <thead>
+        <tr>
+          <th>Zone</th>
+          <th>Type</th>
+          <th>Identifiant</th>
+          <th>Créé le</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="recent-body">
+        <tr><td colspan="5" class="table-empty">Chargement…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiche de recensement — Infrastructure Télécom</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand-mini">
+    <span class="brand-mark small">FT</span>
+    <span>Recensement Télécom</span>
+  </div>
+  <nav class="topbar-nav">
+    <a href="dashboard.html" class="nav-link">Tableau de bord</a>
+    <a href="formulaire.html" class="nav-link active">Nouvelle fiche</a>
+    <a href="registre.html" class="nav-link">Registre</a>
+    <a href="fiches.html" class="nav-link">Fiches OLT-FDT / FAT</a>
+    <a href="utilisateurs.html" class="nav-link admin-only" hidden>Utilisateurs</a>
+    <a href="profil.html" class="nav-link">Mon profil</a>
+  </nav>
+  <div class="topbar-right">
+    <span class="agent-tag" id="agent-tag">Agent : —</span>
+    <a href="#" class="link-muted" id="logout-link">Déconnexion</a>
+  </div>
+</header>
+
+<main class="page">
+  <div class="page-head">
+    <h1>Fiche de recensement d'élément</h1>
+    <p>Sélectionnez le type d'élément et renseignez ses caractéristiques, puis complétez la localisation et l'axe.</p>
+  </div>
+
+  <form id="census-form" novalidate>
+
+    <!-- SECTION 1 : ÉLÉMENT -->
+    <section class="card">
+      <h2><span class="step">01</span> Élément d'infrastructure</h2>
+
+      <div class="field">
+        <label>Type d'élément</label>
+        <p class="card-hint" style="margin-top:-6px;">Cliquez sur l'élément à recenser — sa fiche de renseignement se déroule automatiquement ci-dessous.</p>
+        <div class="element-type-grid" id="element-type-grid">
+          <button type="button" class="element-type-card" data-type="fdt" data-label="FDT (Point de distribution)">
+            <span class="element-type-icon">🔀</span><span class="element-type-name">FDT</span>
+          </button>
+          <button type="button" class="element-type-card" data-type="fat" data-label="FAT (Point de mutualisation)">
+            <span class="element-type-icon">📦</span><span class="element-type-name">FAT</span>
+          </button>
+          <button type="button" class="element-type-card" data-type="poteau" data-label="Poteau">
+            <span class="element-type-icon">🪵</span><span class="element-type-name">Poteau</span>
+          </button>
+          <button type="button" class="element-type-card" data-type="chambre" data-label="Chambre de tirage">
+            <span class="element-type-icon">🕳️</span><span class="element-type-name">Chambre</span>
+          </button>
+          <button type="button" class="element-type-card" data-type="armoire" data-label="Armoire de rue">
+            <span class="element-type-icon">🗄️</span><span class="element-type-name">Armoire</span>
+          </button>
+          <button type="button" class="element-type-card" data-type="regard" data-label="Regard">
+            <span class="element-type-icon">⬛</span><span class="element-type-name">Regard</span>
+          </button>
+          <button type="button" class="element-type-card" data-type="nro" data-label="NRO (Nœud de raccordement optique)">
+            <span class="element-type-icon">🏢</span><span class="element-type-name">NRO</span>
+          </button>
+          <button type="button" class="element-type-card" data-type="bpe" data-label="BPE (Boîtier de protection d'épissure)">
+            <span class="element-type-icon">🧷</span><span class="element-type-name">BPE</span>
+          </button>
+          <button type="button" class="element-type-card" data-type="repartiteur" data-label="Répartiteur">
+            <span class="element-type-icon">🔗</span><span class="element-type-name">Répartiteur</span>
+          </button>
+          <button type="button" class="element-type-card" data-type="pylone" data-label="Pylône / Antenne relais">
+            <span class="element-type-icon">🗼</span><span class="element-type-name">Pylône</span>
+          </button>
+          <button type="button" class="element-type-card" data-type="local" data-label="Local technique / Shelter">
+            <span class="element-type-icon">🏠</span><span class="element-type-name">Local</span>
+          </button>
+          <button type="button" class="element-type-card" data-type="cable" data-label="Câble">
+            <span class="element-type-icon">🧵</span><span class="element-type-name">Câble</span>
+          </button>
+        </div>
+        <input type="hidden" id="typeElement" name="typeElement" required>
+        <p class="error-msg" id="type-element-error" hidden>Veuillez sélectionner un type d'élément ci-dessus.</p>
+      </div>
+
+      <div class="field">
+        <label for="identifiant">Identifiant / Code</label>
+        <input type="text" id="identifiant" name="identifiant" class="mono" placeholder="ex. FAT-YAO2-014">
+      </div>
+
+      <!-- FDT -->
+      <div class="conditional-fields" data-for="fdt">
+        <div class="grid-2">
+          <div class="field">
+            <label for="fdtCapacite">Capacité (nb. de sorties)</label>
+            <div class="select-wrap">
+              <select id="fdtCapacite" name="fdtCapacite">
+                <option value="8">8 sorties</option>
+                <option value="16">16 sorties</option>
+                <option value="24">24 sorties</option>
+                <option value="48">48 sorties</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="fdtOccupation">Taux d'occupation (%)</label>
+            <input type="number" id="fdtOccupation" name="fdtOccupation" min="0" max="100" placeholder="ex. 45">
+          </div>
+        </div>
+      </div>
+
+      <!-- FAT -->
+      <div class="conditional-fields" data-for="fat">
+        <div class="grid-2">
+          <div class="field">
+            <label for="fatCapacite">Capacité (nb. de ports)</label>
+            <div class="select-wrap">
+              <select id="fatCapacite" name="fatCapacite">
+                <option value="8">8 ports</option>
+                <option value="16">16 ports</option>
+                <option value="24">24 ports</option>
+                <option value="48">48 ports</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="fatOccupation">Taux d'occupation (%)</label>
+            <input type="number" id="fatOccupation" name="fatOccupation" min="0" max="100" placeholder="ex. 62">
+          </div>
+        </div>
+      </div>
+
+      <!-- Poteau -->
+      <div class="conditional-fields" data-for="poteau">
+        <div class="grid-2">
+          <div class="field">
+            <label for="poteauMateriau">Matériau</label>
+            <div class="select-wrap">
+              <select id="poteauMateriau" name="poteauMateriau">
+                <option value="bois">Bois</option>
+                <option value="beton">Béton</option>
+                <option value="metal">Métal</option>
+                <option value="composite">Composite</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="poteauHauteur">Hauteur (m)</label>
+            <input type="number" id="poteauHauteur" name="poteauHauteur" step="0.1" placeholder="ex. 8.5">
+          </div>
+        </div>
+        <div class="field">
+          <label for="poteauEtat">État général</label>
+          <div class="select-wrap">
+            <select id="poteauEtat" name="poteauEtat">
+              <option value="bon">Bon</option>
+              <option value="moyen">Moyen</option>
+              <option value="a-remplacer">À remplacer</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chambre / Regard -->
+      <div class="conditional-fields" data-for="chambre regard">
+        <div class="grid-2">
+          <div class="field">
+            <label for="chambreClasse">Classe de chambre</label>
+            <div class="select-wrap">
+              <select id="chambreClasse" name="chambreClasse">
+                <option value="L0">L0</option>
+                <option value="L1">L1</option>
+                <option value="L2">L2</option>
+                <option value="L3">L3</option>
+                <option value="L4">L4</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="chambreProfondeur">Profondeur (cm)</label>
+            <input type="number" id="chambreProfondeur" name="chambreProfondeur" placeholder="ex. 80">
+          </div>
+        </div>
+      </div>
+
+      <!-- Armoire -->
+      <div class="conditional-fields" data-for="armoire">
+        <div class="field">
+          <label for="armoireFonction">Fonction de l'armoire</label>
+          <input type="text" id="armoireFonction" name="armoireFonction" placeholder="ex. Sous-répartiteur optique">
+        </div>
+      </div>
+
+      <!-- NRO -->
+      <div class="conditional-fields" data-for="nro">
+        <div class="grid-2">
+          <div class="field">
+            <label for="nroCapacite">Nb. de FAT rattachés</label>
+            <input type="number" id="nroCapacite" name="nroCapacite" min="0" placeholder="ex. 32">
+          </div>
+          <div class="field">
+            <label for="nroOlt">Nombre d'OLT installés</label>
+            <input type="number" id="nroOlt" name="nroOlt" min="0" placeholder="ex. 4">
+          </div>
+        </div>
+      </div>
+
+      <!-- BPE -->
+      <div class="conditional-fields" data-for="bpe">
+        <div class="grid-2">
+          <div class="field">
+            <label for="bpeEpissures">Nombre d'épissures</label>
+            <input type="number" id="bpeEpissures" name="bpeEpissures" min="0" placeholder="ex. 24">
+          </div>
+          <div class="field">
+            <label for="bpeFermeture">Type de fermeture</label>
+            <div class="select-wrap">
+              <select id="bpeFermeture" name="bpeFermeture">
+                <option value="aerien">Aérienne</option>
+                <option value="facade">Façade</option>
+                <option value="chambre">En chambre</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Répartiteur -->
+      <div class="conditional-fields" data-for="repartiteur">
+        <div class="grid-2">
+          <div class="field">
+            <label for="repartiteurType">Type</label>
+            <div class="select-wrap">
+              <select id="repartiteurType" name="repartiteurType">
+                <option value="cuivre">Cuivre</option>
+                <option value="optique">Optique</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="repartiteurReglettes">Nombre de réglettes</label>
+            <input type="number" id="repartiteurReglettes" name="repartiteurReglettes" min="0" placeholder="ex. 10">
+          </div>
+        </div>
+      </div>
+
+      <!-- Pylône -->
+      <div class="conditional-fields" data-for="pylone">
+        <div class="grid-2">
+          <div class="field">
+            <label for="pyloneType">Type de pylône</label>
+            <div class="select-wrap">
+              <select id="pyloneType" name="pyloneType">
+                <option value="autoportant">Autoportant</option>
+                <option value="haubane">Haubané</option>
+                <option value="monopode">Monopode</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="pyloneHauteur">Hauteur (m)</label>
+            <input type="number" id="pyloneHauteur" name="pyloneHauteur" placeholder="ex. 35">
+          </div>
+        </div>
+        <div class="field">
+          <label for="pyloneOperateurs">Opérateur(s) hébergé(s)</label>
+          <input type="text" id="pyloneOperateurs" name="pyloneOperateurs" placeholder="ex. MTN, Orange">
+        </div>
+      </div>
+
+      <!-- Local technique -->
+      <div class="conditional-fields" data-for="local">
+        <div class="grid-2">
+          <div class="field">
+            <label for="localSurface">Surface (m²)</label>
+            <input type="number" id="localSurface" name="localSurface" placeholder="ex. 18">
+          </div>
+          <div class="field">
+            <label for="localAlimentation">Alimentation</label>
+            <div class="select-wrap">
+              <select id="localAlimentation" name="localAlimentation">
+                <option value="secteur">Secteur</option>
+                <option value="groupe">Groupe électrogène</option>
+                <option value="solaire">Solaire</option>
+                <option value="hybride">Hybride</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Câble -->
+      <div class="conditional-fields" data-for="cable">
+        <div class="field">
+          <label for="cableType">Type de câble</label>
+          <div class="select-wrap">
+            <select id="cableType" name="cableType">
+              <option value="optique">Optique</option>
+              <option value="cuivre">Cuivre</option>
+            </select>
+          </div>
+        </div>
+        <p class="card-hint">La capacité (en brins) et le détail par toron/brin d'une artère optique se renseignent désormais dans une <a href="fiche-formulaire.html">fiche de collecte OLT-FDT / FDT42-FAT</a> dédiée.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 2 : LOCALISATION -->
+    <section class="card">
+      <h2><span class="step">02</span> Localisation</h2>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="zone">Zone (arrondissement)</label>
+          <div class="select-wrap">
+            <select id="zone" name="zone" required>
+              <option value="" disabled selected>Sélectionner une zone…</option>
+              <option value="yaounde-1">Yaoundé I</option>
+              <option value="yaounde-2">Yaoundé II</option>
+              <option value="yaounde-3">Yaoundé III</option>
+              <option value="yaounde-4">Yaoundé IV</option>
+              <option value="yaounde-5">Yaoundé V</option>
+              <option value="yaounde-6">Yaoundé VI</option>
+              <option value="yaounde-7">Yaoundé VII</option>
+              <option value="hors-zone">Hors zone urbaine</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="quartier">Quartier / Lieu-dit</label>
+          <input type="text" id="quartier" name="quartier" placeholder="ex. Bastos, Mvan, Nkolbisson…">
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="lat">Latitude GPS</label>
+          <input type="text" id="lat" name="lat" class="mono" placeholder="3.86782">
+        </div>
+        <div class="field">
+          <label for="lng">Longitude GPS</label>
+          <input type="text" id="lng" name="lng" class="mono" placeholder="11.51439">
+        </div>
+      </div>
+      <p class="card-hint" id="gps-auto-hint" hidden>📍 Coordonnées approximatives du centre de la zone — ajustez-les avec la position GPS réelle relevée sur le terrain.</p>
+
+      <button type="button" class="btn-ghost btn-sm" id="earth-btn">🌍 Voir ce point sur Google Earth</button>
+    </section>
+
+    <!-- SECTION 3 : AXE -->
+    <section class="card">
+      <h2><span class="step">03</span> Axe</h2>
+      <p class="card-hint">L'axe décrit le tronçon reliant un point de départ à un point d'arrivée.</p>
+
+      <div class="field">
+        <label for="axeRef">Référence de l'axe</label>
+        <input type="text" id="axeRef" name="axeRef" class="mono" placeholder="ex. AX-YAO2-014">
+      </div>
+
+      <div class="axe-visual" aria-hidden="true">
+        <div class="axe-node">
+          <span class="axe-dot"></span>
+          <span class="axe-node-label" id="axe-dep-preview">Départ</span>
+        </div>
+        <div class="axe-line"></div>
+        <div class="axe-node">
+          <span class="axe-dot end"></span>
+          <span class="axe-node-label" id="axe-arr-preview">Arrivée</span>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="axeDepart">Point de départ</label>
+          <input type="text" id="axeDepart" name="axeDepart" placeholder="ex. Chambre L2 - Carrefour Warda">
+        </div>
+        <div class="field">
+          <label for="axeArrivee">Point d'arrivée</label>
+          <input type="text" id="axeArrivee" name="axeArrivee" placeholder="ex. FAT-YAO2-014">
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="longueur">Longueur estimée (m)</label>
+          <input type="number" id="longueur" name="longueur" min="0" placeholder="ex. 240">
+        </div>
+        <div class="field">
+          <label for="typePose">Type de pose</label>
+          <div class="select-wrap">
+            <select id="typePose" name="typePose">
+              <option value="aerien">Aérienne</option>
+              <option value="souterrain">Souterraine</option>
+              <option value="mixte">Mixte</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 4 : COMPLEMENT -->
+    <section class="card">
+      <h2><span class="step">04</span> Informations complémentaires</h2>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="statut">Statut</label>
+          <div class="select-wrap">
+            <select id="statut" name="statut">
+              <option value="service">En service</option>
+              <option value="construction">En construction</option>
+              <option value="planifie">Planifié</option>
+              <option value="hors-service">Hors service</option>
+              <option value="verifier">À vérifier</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="etatCritique">Problème critique ?</label>
+          <div class="select-wrap">
+            <select id="etatCritique" name="etatCritique">
+              <option value="non">Non</option>
+              <option value="oui">Oui</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="field" id="probleme-field" hidden>
+        <label for="problemeDescription">Description du problème critique</label>
+        <textarea id="problemeDescription" name="problemeDescription" rows="3" placeholder="ex. Câble sectionné, poteau penché, chambre inondée…"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="operateur">Opérateur / Prestataire</label>
+        <div class="select-wrap">
+          <select id="operateur" name="operateur">
+            <option value="camtel">Camtel</option>
+            <option value="orange">Orange Cameroun</option>
+            <option value="mtn">MTN Cameroun</option>
+            <option value="nexttel">Nexttel</option>
+            <option value="autre">Autre</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="dateReleve">Date du relevé</label>
+          <input type="date" id="dateReleve" name="dateReleve">
+        </div>
+        <div class="field">
+          <label for="agent">Agent de terrain</label>
+          <input type="text" id="agent" name="agent" placeholder="Nom de l'agent">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="observations">Observations</label>
+        <textarea id="observations" name="observations" rows="4" placeholder="Détails, anomalies, accès, contraintes particulières…"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="photo">Photo de l'élément</label>
+        <div class="photo-upload" id="photo-drop">
+          <input type="file" id="photo" name="photo" accept="image/*">
+          <div class="photo-preview" id="photo-preview" hidden>
+            <img id="photo-preview-img" alt="Aperçu de la photo">
+            <button type="button" class="icon-btn" id="photo-remove">Retirer</button>
+          </div>
+          <div class="photo-placeholder" id="photo-placeholder">
+            📷 Cliquez pour ajouter une photo, ou glissez-la ici
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="form-actions">
+      <button type="button" class="btn-ghost" id="reset-btn">Réinitialiser</button>
+      <button type="submit" class="btn-primary" id="submit-btn">Enregistrer la fiche</button>
+    </div>
+
+    <p class="error-msg" id="form-error" hidden></p>
+    <p class="success-msg" id="success-msg" hidden>✓ Fiche enregistrée avec succès.</p>
+  </form>
+</main>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

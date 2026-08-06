@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiche de collecte OLT-FDT / FDT42-FAT — Infrastructure Télécom</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand-mini">
+    <span class="brand-mark small">FT</span>
+    <span>Recensement Télécom</span>
+  </div>
+  <nav class="topbar-nav">
+    <a href="dashboard.html" class="nav-link">Tableau de bord</a>
+    <a href="formulaire.html" class="nav-link">Nouvelle fiche</a>
+    <a href="registre.html" class="nav-link">Registre</a>
+    <a href="fiches.html" class="nav-link active">Fiches OLT-FDT / FAT</a>
+    <a href="utilisateurs.html" class="nav-link admin-only" hidden>Utilisateurs</a>
+    <a href="profil.html" class="nav-link">Mon profil</a>
+  </nav>
+  <div class="topbar-right">
+    <span class="agent-tag" id="agent-tag">Agent : —</span>
+    <a href="#" class="link-muted" id="logout-link">Déconnexion</a>
+  </div>
+</header>
+
+<main class="page page-wide">
+  <div class="page-head">
+    <h1 id="fiche-title">Fiche de collecte OLT-FDT / FDT42-FAT</h1>
+    <p>Renseignez l'entête de l'artère puis les mesures relevées sur chaque toron / brin.</p>
+  </div>
+
+  <form id="fiche-form" novalidate>
+
+    <section class="card">
+      <h2><span class="step">01</span> Type de fiche</h2>
+      <div class="field">
+        <label for="fiche-type">Type</label>
+        <div class="select-wrap">
+          <select id="fiche-type" name="ficheType">
+            <option value="olt-fdt">OLT → FDT (artère de transport)</option>
+            <option value="fdt42-fat">FDT → FAT (artère de distribution)</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENTÊTE OLT-FDT -->
+    <section class="card" data-entete="olt-fdt">
+      <h2><span class="step">02</span> Entête — artère de transport</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="e-centre-1">Centre</label>
+          <input type="text" id="e-centre-1" placeholder="ex. CERAF JAMOT">
+        </div>
+        <div class="field">
+          <label for="e-artereTransport">Artère transport (ODF - FDT)</label>
+          <input type="text" id="e-artereTransport" placeholder="ex. ODF……....-FDT 42">
+        </div>
+      </div>
+      <div class="field">
+        <label for="e-nomArtere">Nom de l'artère</label>
+        <input type="text" id="e-nomArtere" placeholder="ex. JAMOT-NGOUSSO HOPITAL GENERALE">
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="e-longueurArtere">Longueur de l'artère (m)</label>
+          <input type="number" id="e-longueurArtere" min="0" placeholder="ex. 6990">
+        </div>
+        <div class="field">
+          <label for="e-cable-1">Câble</label>
+          <input type="text" id="e-cable-1" placeholder="ex. NBN 02">
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="e-capacite-1">Capacité (en brins)</label>
+          <input type="number" id="e-capacite-1" min="0" placeholder="ex. 96">
+        </div>
+        <div class="field">
+          <label for="e-identificationFDT-1">Identification FDT</label>
+          <input type="text" id="e-identificationFDT-1" placeholder="ex. FDT42">
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="e-datePeriode-1">Date (période)</label>
+          <input type="date" id="e-datePeriode-1">
+        </div>
+        <div class="field">
+          <label for="nombre-torons">Nombre de torons à générer</label>
+          <div class="select-wrap">
+            <select id="nombre-torons">
+              <option value="1">1 (12 brins)</option>
+              <option value="2">2 (24 brins)</option>
+              <option value="4" selected>4 (48 brins)</option>
+              <option value="6">6 (72 brins)</option>
+              <option value="8">8 (96 brins)</option>
+              <option value="10">10 (120 brins)</option>
+              <option value="12">12 (144 brins)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <p class="card-hint">Les lignes Torons / Brins FO ci-dessous sont générées automatiquement selon le code couleur standard. Renseignez uniquement les colonnes de mesure pour chaque brin utilisé.</p>
+    </section>
+
+    <!-- ENTÊTE FDT42-FAT -->
+    <section class="card" data-entete="fdt42-fat" hidden>
+      <h2><span class="step">02</span> Entête — artère de distribution</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="e-centre-2">Centre</label>
+          <input type="text" id="e-centre-2" placeholder="ex. CERAF JAMOT">
+        </div>
+        <div class="field">
+          <label for="e-artereDistribution">Artère distribution (FDT - FAT)</label>
+          <input type="text" id="e-artereDistribution" placeholder="ex. FDT……....-FAT……...">
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="e-identificationFDT-2">Identification FDT</label>
+          <input type="text" id="e-identificationFDT-2" placeholder="ex. FDT42">
+        </div>
+        <div class="field">
+          <label for="e-cable-2">Câble</label>
+          <input type="text" id="e-cable-2" placeholder="ex. NBN 2">
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="e-capacite-2">Capacité (en brins)</label>
+          <input type="number" id="e-capacite-2" min="0" placeholder="ex. 24">
+        </div>
+        <div class="field">
+          <label for="e-datePeriode-2">Date (période)</label>
+          <input type="date" id="e-datePeriode-2">
+        </div>
+      </div>
+      <p class="card-hint">Ajoutez une ligne par brin raccordé à un FAT. Le champ « Type de câble » sert de repère pour un regroupement de FAT (ex. FDT 42 - FAT 10 à 16).</p>
+    </section>
+
+    <!-- TABLEAU DES MESURES -->
+    <section class="card table-card">
+      <h2 style="padding:22px 22px 0;"><span class="step">03</span> Mesures</h2>
+      <div style="overflow-x:auto;">
+        <table class="registre-table fiche-table" id="fiche-table">
+          <thead id="fiche-table-head"></thead>
+          <tbody id="fiche-table-body"></tbody>
+        </table>
+      </div>
+      <div id="fdt42-fat-actions" style="padding:16px 22px;" hidden>
+        <button type="button" class="btn-ghost btn-sm" id="add-row-btn">+ Ajouter une ligne</button>
+      </div>
+    </section>
+
+    <div class="form-actions">
+      <a href="fiches.html" class="btn-ghost">Annuler</a>
+      <button type="submit" class="btn-primary" id="submit-fiche-btn">Enregistrer la fiche</button>
+    </div>
+
+    <p class="error-msg" id="form-error" hidden></p>
+    <p class="success-msg" id="success-msg" hidden>✓ Fiche enregistrée avec succès.</p>
+  </form>
+</main>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

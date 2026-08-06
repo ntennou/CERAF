@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connexion — Recensement Infrastructure Télécom</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+
+<div class="network-bg" aria-hidden="true">
+  <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+    <g class="net-lines">
+      <line x1="60" y1="120" x2="240" y2="60"></line>
+      <line x1="240" y1="60" x2="420" y2="150"></line>
+      <line x1="420" y1="150" x2="620" y2="90"></line>
+      <line x1="620" y1="90" x2="740" y2="200"></line>
+      <line x1="100" y1="320" x2="280" y2="260"></line>
+      <line x1="280" y1="260" x2="420" y2="150"></line>
+      <line x1="280" y1="260" x2="180" y2="440"></line>
+      <line x1="180" y1="440" x2="380" y2="500"></line>
+      <line x1="380" y1="500" x2="560" y2="440"></line>
+      <line x1="560" y1="440" x2="620" y2="90" class="net-line-long"></line>
+      <line x1="560" y1="440" x2="740" y2="510"></line>
+    </g>
+    <g class="net-nodes">
+      <circle cx="60" cy="120" r="4"></circle>
+      <circle cx="240" cy="60" r="4"></circle>
+      <circle cx="420" cy="150" r="5"></circle>
+      <circle cx="620" cy="90" r="4"></circle>
+      <circle cx="740" cy="200" r="4"></circle>
+      <circle cx="100" cy="320" r="4"></circle>
+      <circle cx="280" cy="260" r="5"></circle>
+      <circle cx="180" cy="440" r="4"></circle>
+      <circle cx="380" cy="500" r="4"></circle>
+      <circle cx="560" cy="440" r="5"></circle>
+      <circle cx="740" cy="510" r="4"></circle>
+    </g>
+  </svg>
+</div>
+
+<main class="login-card">
+  <div class="brand">
+    <span class="brand-mark">FT</span>
+    <div class="brand-text">
+      <h1>Recensement<span>Télécom</span></h1>
+      <p class="brand-sub">Fiche terrain — FAT · Poteaux · Chambres · NRO…</p>
+    </div>
+  </div>
+
+  <form id="login-form" novalidate>
+    <div class="field">
+      <label for="username">Identifiant agent</label>
+      <input type="text" id="username" name="username" placeholder="ex. admin" autocomplete="username" required>
+    </div>
+
+    <div class="field">
+      <label for="password">Mot de passe</label>
+      <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password" required>
+    </div>
+
+    <p class="error-msg" id="error-msg" hidden></p>
+
+    <button type="submit" class="btn-primary" id="login-btn">Se connecter</button>
+  </form>
+
+  <p class="login-footer">Compte par défaut : admin / admin123 — v3.0</p>
+</main>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

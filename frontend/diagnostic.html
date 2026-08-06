@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Diagnostic de connexion</title>
+  <style>
+    body { font-family: monospace; background: #111; color: #eee; padding: 24px; line-height: 1.6; }
+    h1 { font-size: 18px; }
+    .ok { color: #4ade80; }
+    .ko { color: #f87171; }
+    .box { background: #1c1c1c; border: 1px solid #333; padding: 14px; margin-bottom: 14px; border-radius: 6px; white-space: pre-wrap; word-break: break-all; }
+    button { background: #2563eb; color: white; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-family: monospace; }
+  </style>
+</head>
+<body>
+  <h1>🔎 Diagnostic de connexion frontend ↔ backend</h1>
+  <p>Cette page teste automatiquement la chaîne complète et affiche le résultat ci-dessous (pas besoin d'outils de développeur).</p>
+  <button onclick="runDiagnostic()">Relancer le test</button>
+  <div id="output"></div>
+
+  <script src="config.js"></script>
+  <script>
+    function log(title, content, status) {
+      const div = document.createElement('div');
+      div.className = 'box';
+      const cls = status === 'ok' ? 'ok' : status === 'ko' ? 'ko' : '';
+      div.innerHTML = `<strong class="${cls}">${title}</strong>\n${content}`;
+      document.getElementById('output').appendChild(div);
+    }
+
+    async function runDiagnostic() {
+      document.getElementById('output').innerHTML = '';
+
+      // 1. Valeur de API_BASE_URL
+      log('1. window.API_BASE_URL', window.API_BASE_URL || '(vide ! config.js absent ou mal chargé)', window.API_BASE_URL ? 'ok' : 'ko');
+
+      const base = window.API_BASE_URL || '';
+
+      // 2. Le backend répond-il ?
+      try {
+        const res = await fetch(base + '/', { method: 'GET' });
+        const text = await res.text();
+        log('2. GET ' + base + '/', 'Statut HTTP : ' + res.status + '\n' + text, res.ok ? 'ok' : 'ko');
+      } catch (err) {
+        log('2. GET ' + base + '/', 'ÉCHEC : ' + err.message + '\n(le navigateur bloque probablement la requête : CORS, mixed-content, ou serveur injoignable)', 'ko');
+        return;
+      }
+
+      // 3. Tentative de login
+      let loginRes;
+      try {
+        loginRes = await fetch(base + '/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ username: 'admin', password: 'admin123' })
+        });
+        const loginData = await loginRes.json().catch(() => ({}));
+        log(
+          '3. POST ' + base + '/api/auth/login',
+          'Statut HTTP : ' + loginRes.status + '\nRéponse : ' + JSON.stringify(loginData, null, 2),
+          loginRes.ok ? 'ok' : 'ko'
+        );
+      } catch (err) {
+        log('3. POST ' + base + '/api/auth/login', 'ÉCHEC réseau/CORS : ' + err.message, 'ko');
+        return;
+      }
+
+      // 4. Le cookie de session est-il envoyé/conservé par le navigateur ?
+      log('4. document.cookie (vu par cette page)', document.cookie || '(vide — normal si le cookie est en HttpOnly, ce qui est voulu et sécurisé)', '');
+
+      // 5. Vérification /api/auth/me juste après le login (avec le cookie)
+      try {
+        const meRes = await fetch(base + '/api/auth/me', { method: 'GET', credentials: 'include' });
+        const meData = await meRes.json().catch(() => ({}));
+        log(
+          '5. GET ' + base + '/api/auth/me (après login)',
+          'Statut HTTP : ' + meRes.status + '\nRéponse : ' + JSON.stringify(meData, null, 2),
+          meRes.ok ? 'ok' : 'ko'
+        );
+        if (meRes.ok) {
+          log('✅ CONCLUSION', 'La session fonctionne ! Le login et le cookie cross-origin sont OK.\nSi la vraie page login.html vous renvoie quand même au login, le souci est ailleurs (à investiguer).', 'ok');
+        } else {
+          log('❌ CONCLUSION', "Le login a réussi mais la session n'est PAS conservée à la requête suivante.\nCause la plus probable : le cookie de session n'est pas envoyé/accepté en cross-origin (réglage SameSite/Secure, ou FRONTEND_ORIGINS incorrect côté backend).", 'ko');
+        }
+      } catch (err) {
+        log('5. GET ' + base + '/api/auth/me', 'ÉCHEC réseau/CORS : ' + err.message, 'ko');
+      }
+    }
+
+    runDiagnostic();
+  </script>
+</body>
+</html>

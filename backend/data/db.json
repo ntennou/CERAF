@@ -1,0 +1,30 @@
+{
+  "users": [
+    {
+      "id": "b25ac50b-e8e5-427e-816e-550fc9575945",
+      "username": "admin",
+      "passwordHash": "$2a$10$WFfDIe4ndwWMpEuonCX7s.nx8Wh4Nen2XUzbbTWTnhlxEkFq6gmmq",
+      "displayName": "Administrateur",
+      "matricule": "ADM-0001",
+      "poste": "Administrateur système",
+      "service": "Direction technique",
+      "photoUrl": null,
+      "role": "admin",
+      "createdAt": "2026-08-06T08:03:48.137Z"
+    },
+    {
+      "id": "c9b97f83-6a9e-4009-82de-60aeb41d2c95",
+      "username": "502321",
+      "passwordHash": "$2a$10$M.vl.tS2pn8UAjNQM/SMaOC86KOqKNf0i2mmi0.vVqgePyHZIKnG2",
+      "displayName": "ntennou blevian",
+      "matricule": "502321",
+      "poste": "technicien d'intervention",
+      "service": "DRCF",
+      "photoUrl": "/uploads/1786003816775-3bf9a7ce-e5ed-4ad6-a007-c5fa2771bc25.jpg",
+      "role": "agent",
+      "createdAt": "2026-08-06T08:08:43.453Z"
+    }
+  ],
+  "elements": [],
+  "fiches": []
+}

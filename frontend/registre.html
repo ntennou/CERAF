@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registre — Infrastructure Télécom</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand-mini">
+    <span class="brand-mark small">FT</span>
+    <span>Recensement Télécom</span>
+  </div>
+  <nav class="topbar-nav">
+    <a href="dashboard.html" class="nav-link">Tableau de bord</a>
+    <a href="formulaire.html" class="nav-link">Nouvelle fiche</a>
+    <a href="registre.html" class="nav-link active">Registre</a>
+    <a href="fiches.html" class="nav-link">Fiches OLT-FDT / FAT</a>
+    <a href="utilisateurs.html" class="nav-link admin-only" hidden>Utilisateurs</a>
+    <a href="profil.html" class="nav-link">Mon profil</a>
+  </nav>
+  <div class="topbar-right">
+    <span class="agent-tag" id="agent-tag">Agent : —</span>
+    <a href="#" class="link-muted" id="logout-link">Déconnexion</a>
+  </div>
+</header>
+
+<main class="page page-wide">
+  <div class="page-head">
+    <h1>Registre des éléments recensés</h1>
+    <p>Consultez, filtrez et exportez les fiches enregistrées par l'ensemble des agents.</p>
+  </div>
+
+  <div class="registre-toolbar">
+    <div class="select-wrap toolbar-select">
+      <select id="filter-zone">
+        <option value="">Toutes les zones</option>
+        <option value="yaounde-1">Yaoundé I</option>
+        <option value="yaounde-2">Yaoundé II</option>
+        <option value="yaounde-3">Yaoundé III</option>
+        <option value="yaounde-4">Yaoundé IV</option>
+        <option value="yaounde-5">Yaoundé V</option>
+        <option value="yaounde-6">Yaoundé VI</option>
+        <option value="yaounde-7">Yaoundé VII</option>
+        <option value="hors-zone">Hors zone urbaine</option>
+      </select>
+    </div>
+
+    <div class="select-wrap toolbar-select">
+      <select id="filter-type">
+        <option value="">Tous les types</option>
+        <option value="fdt">FDT</option>
+        <option value="fat">FAT</option>
+        <option value="poteau">Poteau</option>
+        <option value="chambre">Chambre de tirage</option>
+        <option value="armoire">Armoire de rue</option>
+        <option value="regard">Regard</option>
+        <option value="nro">NRO</option>
+        <option value="bpe">BPE</option>
+        <option value="repartiteur">Répartiteur</option>
+        <option value="pylone">Pylône</option>
+        <option value="local">Local technique</option>
+        <option value="cable">Câble</option>
+      </select>
+    </div>
+
+    <div class="select-wrap toolbar-select">
+      <select id="filter-operateur">
+        <option value="">Tous les opérateurs</option>
+        <option value="camtel">Camtel</option>
+        <option value="orange">Orange Cameroun</option>
+        <option value="mtn">MTN Cameroun</option>
+        <option value="nexttel">Nexttel</option>
+        <option value="autre">Autre</option>
+      </select>
+    </div>
+
+    <div class="select-wrap toolbar-select">
+      <select id="filter-capacite">
+        <option value="">Toute capacité (FAT)</option>
+        <option value="8">8 ports</option>
+        <option value="16">16 ports</option>
+        <option value="24">24 ports</option>
+        <option value="48">48 ports</option>
+      </select>
+    </div>
+
+    <div class="toolbar-spacer"></div>
+
+    <a id="export-csv-link" href="#" class="btn-ghost btn-sm">Exporter CSV</a>
+    <a id="export-xlsx-link" href="#" class="btn-ghost btn-sm">Exporter Excel</a>
+    <a id="export-pdf-link" href="#" class="btn-primary btn-sm" style="width:auto;">Exporter PDF</a>
+  </div>
+
+  <div class="card table-card">
+    <table class="registre-table">
+      <thead>
+        <tr>
+          <th>Photo</th>
+          <th>Zone</th>
+          <th>Type</th>
+          <th>Identifiant</th>
+          <th>Axe (départ → arrivée)</th>
+          <th>Statut</th>
+          <th>État</th>
+          <th>Opérateur</th>
+          <th>Date relevé</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="table-body">
+        <tr><td colspan="10" class="table-empty">Chargement…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

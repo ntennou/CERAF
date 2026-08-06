@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mon profil — Infrastructure Télécom</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand-mini">
+    <span class="brand-mark small">FT</span>
+    <span>Recensement Télécom</span>
+  </div>
+  <nav class="topbar-nav">
+    <a href="dashboard.html" class="nav-link">Tableau de bord</a>
+    <a href="formulaire.html" class="nav-link">Nouvelle fiche</a>
+    <a href="registre.html" class="nav-link">Registre</a>
+    <a href="fiches.html" class="nav-link">Fiches OLT-FDT / FAT</a>
+    <a href="utilisateurs.html" class="nav-link admin-only" hidden>Utilisateurs</a>
+    <a href="profil.html" class="nav-link active">Mon profil</a>
+  </nav>
+  <div class="topbar-right">
+    <span class="agent-tag" id="agent-tag">Agent : —</span>
+    <a href="#" class="link-muted" id="logout-link">Déconnexion</a>
+  </div>
+</header>
+
+<main class="page">
+  <div class="page-head">
+    <h1>Mon profil</h1>
+    <p>Consultez vos informations et mettez à jour votre photo ou votre mot de passe.</p>
+  </div>
+
+  <section class="card">
+    <div class="profile-header">
+      <div class="profile-avatar" id="profile-avatar-wrap">
+        <img id="profile-avatar-img" alt="Photo de profil" hidden>
+        <span id="profile-avatar-fallback">👤</span>
+      </div>
+      <div class="profile-identity">
+        <h2 id="profile-name">—</h2>
+        <p class="card-hint" id="profile-role">—</p>
+      </div>
+    </div>
+
+    <div class="grid-2 profile-info-grid">
+      <div class="field">
+        <label>Matricule</label>
+        <p class="mono" id="profile-matricule">—</p>
+      </div>
+      <div class="field">
+        <label>Identifiant</label>
+        <p class="mono" id="profile-username">—</p>
+      </div>
+      <div class="field">
+        <label>Poste</label>
+        <p id="profile-poste">—</p>
+      </div>
+      <div class="field">
+        <label>Service / Direction</label>
+        <p id="profile-service">—</p>
+      </div>
+    </div>
+    <p class="card-hint">Le matricule, le poste et le service sont gérés par l'administrateur.</p>
+  </section>
+
+  <section class="card">
+    <h2>Mettre à jour mon profil</h2>
+    <form id="update-profile-form" novalidate>
+      <div class="field admin-only-profile-field">
+        <label for="profile-displayName">Nom affiché</label>
+        <input type="text" id="profile-displayName" name="displayName" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="profile-photo">Photo de profil</label>
+        <div class="photo-upload" id="profile-photo-drop">
+          <input type="file" id="profile-photo" name="photo" accept="image/*">
+          <div class="photo-preview" id="profile-photo-preview" hidden>
+            <img id="profile-photo-preview-img" alt="Aperçu de la photo">
+            <button type="button" class="icon-btn" id="profile-photo-remove">Retirer</button>
+          </div>
+          <div class="photo-placeholder" id="profile-photo-placeholder">
+            📷 Cliquez ou déposez une photo
+          </div>
+        </div>
+      </div>
+
+      <div class="field admin-only-profile-field">
+        <label for="profile-password">Nouveau mot de passe</label>
+        <input type="password" id="profile-password" name="password" placeholder="Laisser vide pour ne pas changer" autocomplete="new-password">
+      </div>
+
+      <p class="card-hint" id="profile-agent-hint" hidden>
+        En tant que technicien, vous ne pouvez modifier que votre photo de profil. Pour changer votre nom ou votre mot de passe, contactez l'administrateur.
+      </p>
+
+      <p class="error-msg" id="profile-error" hidden></p>
+      <p class="success-msg" id="profile-success" hidden>✓ Profil mis à jour avec succès.</p>
+
+      <button type="submit" class="btn-primary" id="profile-submit-btn">Enregistrer</button>
+    </form>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
